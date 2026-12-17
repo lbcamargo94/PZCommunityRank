@@ -73,8 +73,8 @@ function RankFile.save(entry, code)
     local ok, err = pcall(function()
         -- create_dirs=true: cria pz_rank/ se ausente
         -- append=true: acumula historico no mesmo arquivo
-        local w = getFileWriter(filePath, true, true)
-        if not w then error("getFileWriter retornou nil") end
+        local w = RankStorage.writer(filePath, true)
+        if not w then error("nao foi possivel abrir o arquivo") end
         w:write(content)
         w:close()
     end)
@@ -186,8 +186,8 @@ function RankFile.saveStats(entry)
     end
 
     local ok, err = pcall(function()
-        local w = getFileWriter(filePath, true, false)
-        if not w then error("getFileWriter retornou nil") end
+        local w = RankStorage.writer(filePath, false)
+        if not w then error("nao foi possivel abrir o arquivo") end
         w:write(json)
         w:close()
     end)
@@ -220,8 +220,8 @@ function RankFile.saveManifest(entry)
     -- Para manter compat com ambas as versoes, tenta .json e cai para .log
     local filePath = "pz_rank/pz_rank_saves.json"
     local ok = pcall(function()
-        local w = getFileWriter(filePath, true, false)
-        if not w then error("getFileWriter retornou nil") end
+        local w = RankStorage.writer(filePath, false)
+        if not w then error("nao foi possivel abrir o arquivo") end
         w:write(json)
         w:close()
     end)
@@ -230,8 +230,8 @@ function RankFile.saveManifest(entry)
         -- B42.20+: .json bloqueado, usa extensao .log
         filePath = "pz_rank/pz_rank_saves.log"
         local ok2, err2 = pcall(function()
-            local w = getFileWriter(filePath, true, false)
-            if not w then error("getFileWriter retornou nil") end
+            local w = RankStorage.writer(filePath, false)
+            if not w then error("nao foi possivel abrir o arquivo") end
             w:write(json)
             w:close()
         end)
@@ -327,7 +327,7 @@ function RankFile.saveHeatmap(player, charName)
 
     local written = false
     local ok2, err2 = pcall(function()
-        local w = getFileWriter(filePath, true, false)
+        local w = RankStorage.writer(filePath, false)
         if not w then return end
         w:write(json)
         w:close()
@@ -341,6 +341,6 @@ function RankFile.saveHeatmap(player, charName)
     elseif not ok2 then
         RankLog.error("Falha ao salvar heatmap " .. filePath .. ": " .. tostring(err2))
     else
-        RankLog.warn("Heatmap: getFileWriter recusou o arquivo .log.")
+        RankLog.warn("Heatmap: o jogo recusou o arquivo .log.")
     end
 end

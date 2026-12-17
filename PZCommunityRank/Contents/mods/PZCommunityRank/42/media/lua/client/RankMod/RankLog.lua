@@ -1,10 +1,13 @@
 -- ============================================================
 --  RankLog.lua - Log proprio do mod (facilita diagnostico)
 --
---  Grava em <pasta do Zomboid>/Lua/PZRank_log.txt, alem do
+--  Grava em PZRank_log.txt (B42.23+: Zomboid/mod_storage/
+--  pzcommunityrank/; antes: Zomboid/Lua/), alem do
 --  console padrao (prefixo [PZRank]). Nao trava o mod se a
 --  escrita em arquivo falhar - vira so um print no console.
 -- ============================================================
+
+require "RankMod/RankStorage"
 
 RankLog = {}
 
@@ -21,8 +24,7 @@ local function writeLine(level, msg)
     local line = string.format("[%s] [%s] %s", timestamp(), level, tostring(msg))
     print("[PZRank] " .. line)
 
-    -- B42.19: getFileWriter(path, create_dirs, append).
-    local ok, writer = pcall(getFileWriter, LOG_FILE, true, true)
+    local ok, writer = pcall(RankStorage.writer, LOG_FILE, true)
     if ok and writer then
         pcall(function()
             writer:write(line .. "\n")

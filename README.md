@@ -63,8 +63,10 @@ O mod também gera arquivos silenciosos (sem abrir a janela) nas seguintes situa
 A cada código gerado (morte ou menu de contexto), o mod cria um arquivo `.txt` com o resumo da run:
 
 ```
-Windows : %USERPROFILE%\Zomboid\Lua\pz_rank\
-Linux   : ~/.local/share/Zomboid/Lua/pz_rank/
+Windows : %USERPROFILE%\Zomboid\mod_storage\pzcommunityrank\pz_rank\
+Linux   : ~/Zomboid/mod_storage/pzcommunityrank/pz_rank/
+
+(Build 42.22 ou anterior: Zomboid\Lua\pz_rank\)
 ```
 
 Nome do arquivo: `pz_rank_YYYY-MM-DD_HH-MM-SS_N.txt`
@@ -84,7 +86,7 @@ Zumbis    : 47
 PZRX2:...
 ```
 
-O log interno do mod fica em `%USERPROFILE%\Zomboid\Lua\PZRank_log.txt` e registra cada etapa da coleta de dados — útil para diagnóstico em caso de problemas.
+O log interno do mod fica em `%USERPROFILE%\Zomboid\mod_storage\pzcommunityrank\PZRank_log.txt` (Build 42.22 ou anterior: `Zomboid\Lua\PZRank_log.txt`) e registra cada etapa da coleta de dados — útil para diagnóstico em caso de problemas.
 
 ## Estrutura do projeto
 

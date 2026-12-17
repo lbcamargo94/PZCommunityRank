@@ -77,11 +77,8 @@ local INTERNAL_IDS = {
 -- Retorna { allowed = {id=true,...}, required = {id=true,...} }
 -- ou nil se o arquivo nao existir ou estiver vazio.
 local function readWhitelist()
-    -- noModDir=true: le relativo a Zomboid/Lua/ diretamente (onde o Companion escreve).
-    -- noModDir=false buscaria em Zomboid/Lua/<ModId>/... que e o diretorio errado.
-    local ok, reader = pcall(function()
-        return getFileReader(WHITELIST_FILE, true)
-    end)
+    -- Mesma pasta onde o Companion escreve (ver RankStorage).
+    local ok, reader = pcall(RankStorage.reader, WHITELIST_FILE)
     if not ok or not reader then return nil end
 
     local allowed  = {}

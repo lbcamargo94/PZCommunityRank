@@ -228,12 +228,12 @@ function RankSandboxExport.export(charName)
 
         local json = encodeVal(payload)
 
-        local w = getFileWriter(filePath, true, false)  -- overwrite (nao acumular)
+        local w = RankStorage.writer(filePath, false)  -- overwrite (nao acumular)
         -- Na B42.20, overwrite pode retornar nil enquanto o arquivo ainda nao
         -- existe dentro de um subdiretorio. Cria o arquivo na primeira escrita;
         -- as exportacoes seguintes usam overwrite normalmente.
         if not w then
-            w = getFileWriter(filePath, true, true)
+            w = RankStorage.writer(filePath, true)
         end
         if not w then return end
         w:write(json)
@@ -246,7 +246,7 @@ function RankSandboxExport.export(charName)
     if not ok then
         RankLog.error('RankSandboxExport.export falhou: ' .. tostring(err))
     elseif not exported then
-        RankLog.warn('RankSandboxExport: getFileWriter recusou o arquivo .log.')
+        RankLog.warn('RankSandboxExport: o jogo recusou o arquivo .log.')
     end
     return ok and exported
 end

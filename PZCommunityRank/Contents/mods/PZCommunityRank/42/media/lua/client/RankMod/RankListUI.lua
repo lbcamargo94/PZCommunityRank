@@ -38,8 +38,8 @@ local function readRankFile()
     local fileFound  = false
     local reader     = nil
     pcall(function()
-        -- true = Zomboid/Lua/ (onde o Companion escreve); false buscaria no dir do mod
-        local r = getFileReader("pz_rank/pz_rank_rank.log", true)
+        -- Mesma pasta onde o Companion escreve (ver RankStorage).
+        local r = RankStorage.reader("pz_rank/pz_rank_rank.log")
         if not r then return end
         reader = r
         fileFound = true
